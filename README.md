@@ -27,9 +27,9 @@ Created automatically from env on first run: `ADMIN_EMAIL` / `ADMIN_PASSWORD` (d
 
 ## Supabase setup (if hosting DB on Supabase)
 1. Create project → SQL Editor → run `supabase/migrations/001_init.sql` (tables, indexes, RLS, storage bucket notes).
-2. Storage → create public buckets `portfolio-images`, `service-images`, `testimonial-images`, `website-assets`; restrict write policies to admins.
-3. Auth → set Site URL & redirect URLs to your Vercel domain (e.g. `https://your-app.vercel.app/admin/login`).
-4. Put the pooled connection string in `DATABASE_URL`. Never expose `service_role` in browser code.
+2. Storage → create public buckets `portfolio-images` and `testimonial-images`. Public access lets the website display uploaded images; only authenticated admins can upload through the app.
+3. In Project Settings → API, copy the Project URL to `SUPABASE_URL` and the `service_role` key to `SUPABASE_SERVICE_ROLE_KEY`. These are server-only variables; never prefix the service role key with `NEXT_PUBLIC_` or expose it in browser code.
+4. Put the pooled connection string in `DATABASE_URL`. Set all three variables in local `.env.local` and in Vercel → Project Settings → Environment Variables, then redeploy.
 
 ## Deploy to Vercel
 1. Push to GitHub (`git init && git add . && git commit -m "Dental Web Studio" && git remote add origin <repo> && git push -u origin main`) — `.gitignore` already excludes `.env`.

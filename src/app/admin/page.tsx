@@ -87,7 +87,22 @@ function Crud({ resource, fields, defaults, title, toast }: { resource:string; f
   async function save(){ const body={...form}; if(body.displayOrder!==undefined) body.displayOrder=Number(body.displayOrder)||0; if(body.rating!==undefined) body.rating=Number(body.rating)||5;
     const r= await fetch(`/api/admin/${resource}`,{method: editing?"PATCH":"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(editing?{...body,id:editing.id}:body)}); const d=await r.json(); if(!r.ok){ toast(d.error||"Save failed"); return; } toast(editing?"Updated successfully ✓":"Created successfully ✓"); setEditing(undefined); load(); }
   async function del(id:number, name:string){ if(!confirm(`Delete "${name}"? This cannot be undone.`)) return; await fetch(`/api/admin/${resource}?id=${id}`,{method:"DELETE"}); toast("Deleted ✓"); load(); }
-  async function upload(file:File, k:string){ setUploading(k); const fd=new FormData(); fd.append("file",file); const r=await fetch("/api/upload",{method:"POST",body:fd}); const d=await r.json(); setUploading(""); if(r.ok) setForm((p:any)=>({...p,[k]:d.url})); else toast(d.error||"Upload failed — you can paste an image URL instead."); }
+  async function upload(file:File, k:string){
+    setUploading(k);
+    const fd=new FormData();
+    fd.append("file",file);
+    fd.append("resource",resource);
+    try{
+      const r=await fetch("/api/upload",{method:"POST",body:fd});
+      const d=await r.json();
+      if(!r.ok) toast(d.error||"Upload failed — check image storage configuration.");
+      else setForm((p:any)=>({...p,[k]:d.url}));
+    }catch{
+      toast("Upload failed — check your connection and image storage configuration.");
+    }finally{
+      setUploading("");
+    }
+  }
   const nameOf=(it:any)=> it.title||it.packageName||it.clientName||"item";
   return <div>
     <div className="flex flex-wrap gap-3 items-center justify-between mb-5"><p className="text-sm text-slate-500 font-semibold">{items.length} {title.toLowerCase()} · edits go live on the public website instantly.</p><button onClick={openNew} className="inline-flex items-center gap-2 bg-[#0b1e3d] text-white text-sm font-bold px-4 py-2.5 rounded-xl"><Plus size={16}/> Add New</button></div>

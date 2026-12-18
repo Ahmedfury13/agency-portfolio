@@ -66,7 +66,6 @@ create policy "no self role change" on profiles for update using (false);
 
 -- ── Storage buckets (Supabase Dashboard → Storage, or SQL below) ────────────
 -- insert into storage.buckets (id, name, public) values
---   ('portfolio-images','portfolio-images',true), ('service-images','service-images',true),
---   ('testimonial-images','testimonial-images',true), ('website-assets','website-assets',true)
+--   ('portfolio-images','portfolio-images',true), ('testimonial-images','testimonial-images',true)
 -- on conflict (id) do nothing;
 -- Public read; uploads/updates/deletes restricted to admins via storage policies on storage.objects.
