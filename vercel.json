@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "rewrites": [{ "source": "/((?!api|_next|uploads|favicon.ico).*)", "destination": "/$1" }]
+}
