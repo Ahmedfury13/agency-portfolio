@@ -3,7 +3,7 @@ import { usePublic } from "@/lib/usePublic";
 import { SectionHead, SkeletonCards } from "@/components/Site";
 import { DemoCard } from "@/components/Cards";
 export default function Portfolio(){
-  const {data,loading}=usePublic(); const wa=data?.settings?.whatsapp_number||"917708092666";
+  const {data,loading}=usePublic(); const wa=data?.settings?.whatsapp_number;
   return <div>
     <section className="bg-[#071633] text-white"><div className="max-w-7xl mx-auto px-4 py-16"><span className="text-[11px] font-black tracking-[0.2em] uppercase text-sky-300 bg-white/10 px-3 py-1.5 rounded-full">Portfolio / Demos</span><h1 className="text-4xl md:text-5xl font-black tracking-tight mt-5">Three clinics. Three personalities.<br className="hidden md:block"/> One standard: premium.</h1><p className="text-slate-300 mt-3 max-w-2xl leading-relaxed">Open each live demo on desktop and mobile, explore it like a patient would — then tell us which direction feels like your clinic.</p></div></section>
     <section className="max-w-7xl mx-auto px-4 py-14">

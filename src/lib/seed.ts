@@ -6,10 +6,10 @@ import { eq } from "drizzle-orm";
 export const DEFAULT_SETTINGS: Record<string,string> = {
   agency_name: "Dental Web Studio",
   tagline: "Websites That Help Dental Clinics Grow.",
-  whatsapp_number: "917708092666",
+  whatsapp_number: "917708098266",
   phone: "+91 77080 98266",
-  email: "hello@dentalwebstudio.in",
-  address: "Chennai, Tamil Nadu, India",
+  email: "feroz13ahmed03@gmail.com",
+  address: "Pondicherry, Tamil Nadu, India",
   instagram_url: "https://instagram.com",
   linkedin_url: "https://linkedin.com",
   facebook_url: "https://facebook.com",

@@ -11,7 +11,7 @@ const THEMES = [
   { wrap:"hover:border-emerald-300", badge:"bg-emerald-500", chip:"bg-emerald-50 text-emerald-700 border-emerald-100", bar:"from-emerald-400 to-teal-300", btn:"bg-emerald-600 hover:bg-emerald-700" },
   { wrap:"hover:border-amber-300", badge:"bg-[#171717]", chip:"bg-amber-50 text-amber-700 border-amber-100", bar:"from-amber-400 to-yellow-300", btn:"bg-neutral-900 hover:bg-neutral-700" },
 ];
-export function DemoCard({ demo, wa, index=0 }: { demo: any; wa: string; index?: number }) {
+export function DemoCard({ demo, wa, index=0 }: { demo: any; wa?: string; index?: number }) {
   const t = THEMES[index % 3];
   const similar = waLink(wa, `Hello, I liked the "${demo.title}" demo on Dental Web Studio. I would like a similar website for my dental clinic. Please share details.`);
   return <article className={`group bg-white rounded-[28px] border border-slate-200 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 ${t.wrap}`}>
@@ -31,7 +31,7 @@ export function DemoCard({ demo, wa, index=0 }: { demo: any; wa: string; index?:
       <p className="text-sm text-slate-500 leading-relaxed mt-2 min-h-[63px]">{demo.description}</p>
       <div className="flex flex-col sm:flex-row gap-2.5 mt-5">
         {demo.liveUrl ? <a href={demo.liveUrl} target="_blank" rel="noreferrer" className={`flex-1 inline-flex justify-center items-center gap-1.5 text-white text-sm font-bold px-4 py-3 rounded-xl transition ${t.btn}`}>View Live Demo <ArrowUpRight size={16}/></a> : <span className="flex-1 text-center text-sm font-bold px-4 py-3 rounded-xl bg-slate-100 text-slate-500">Preview Only</span>}
-        <a href={similar} target="_blank" rel="noreferrer" className="flex-1 inline-flex justify-center items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white text-sm font-bold px-4 py-3 rounded-xl transition">Request Similar <ArrowRight size={16}/></a>
+        {wa && <a href={similar} target="_blank" rel="noreferrer" className="flex-1 inline-flex justify-center items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white text-sm font-bold px-4 py-3 rounded-xl transition">Request Similar <ArrowRight size={16}/></a>}
       </div>
     </div>
   </article>;

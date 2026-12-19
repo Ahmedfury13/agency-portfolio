@@ -4,7 +4,7 @@ import { Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { waLink, enquiryMessage } from "@/lib/whatsapp";
 
 const REQS = ["New Website","Website Redesign","Website with WhatsApp Booking","Complete Website Package"];
-export default function EnquiryForm({ wa, compact=false }: { wa: string; compact?: boolean }) {
+export default function EnquiryForm({ wa, compact=false }: { wa?: string; compact?: boolean }) {
   const [f, setF] = useState({ doctorName:"", clinicName:"", phone:"", email:"", location:"", requirement:"New Website", additionalMessage:"" });
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(""); const [ok, setOk] = useState(false);
   const set = (k: string) => (e: any) => setF(p=>({ ...p, [k]: e.target.value }));
@@ -17,7 +17,7 @@ export default function EnquiryForm({ wa, compact=false }: { wa: string; compact
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "Submission failed");
       setOk(true);
-      window.open(waLink(wa, enquiryMessage(f)), "_blank");
+      if (wa) window.open(waLink(wa, enquiryMessage(f)), "_blank");
       setF({ doctorName:"", clinicName:"", phone:"", email:"", location:"", requirement:"New Website", additionalMessage:"" });
     } catch (e:any) { setErr(e.message || "Could not save your enquiry. Please try again."); }
     finally { setBusy(false); }
@@ -36,7 +36,7 @@ export default function EnquiryForm({ wa, compact=false }: { wa: string; compact
     <div className="mt-4"><label className={lbl}>Additional Requirements</label><textarea className={`${inp} min-h-[92px] resize-y`} placeholder="Tell us about your clinic, treatments you want to highlight, number of doctors, branches…" value={f.additionalMessage} onChange={set("additionalMessage")}/></div>
     {err && <p className="flex gap-2 items-start bg-red-50 border border-red-200 text-red-700 text-sm font-semibold rounded-xl px-4 py-3 mt-4"><AlertCircle size={17} className="shrink-0 mt-0.5"/>{err}</p>}
     {ok && <p className="flex gap-2 items-start bg-green-50 border border-green-200 text-green-800 text-sm font-semibold rounded-xl px-4 py-3 mt-4"><CheckCircle2 size={17} className="shrink-0 mt-0.5"/>Thank you! Your enquiry has been saved and WhatsApp is opening with your details pre-filled. Just press Send there — we usually reply within a few hours.</p>}
-    <button disabled={busy} className="w-full mt-5 bg-[#22c55e] hover:bg-[#16a34a] disabled:opacity-60 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-green-500/25 transition flex items-center justify-center gap-2">{busy ? <><Loader2 className="animate-spin" size={19}/> Saving your enquiry…</> : <><Send size={18}/> Enquire on WhatsApp</>}</button>
+    <button disabled={busy || !wa} className="w-full mt-5 bg-[#22c55e] hover:bg-[#16a34a] disabled:opacity-60 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-green-500/25 transition flex items-center justify-center gap-2">{busy ? <><Loader2 className="animate-spin" size={19}/> Saving your enquiry…</> : <><Send size={18}/> {wa ? "Enquire on WhatsApp" : "Loading contact settings…"}</>}</button>
     <p className="text-[11px] text-slate-400 text-center mt-3 leading-relaxed">Your details are saved securely so we can follow up, and WhatsApp opens with a ready-to-send message. No spam, ever.</p>
   </form>;
 }
