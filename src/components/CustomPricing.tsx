@@ -5,7 +5,7 @@ import { waLink } from "@/lib/whatsapp";
 
 const QUOTE_MSG = "Hello, I would like to request a custom quote for my dental clinic website. Please share a personalised quotation based on my requirements.";
 
-export default function CustomPricing({ settings, wa, showEnquiryLink = true }: { settings: Record<string,string>; wa: string; showEnquiryLink?: boolean }) {
+export default function CustomPricing({ settings, wa, showEnquiryLink = true }: { settings: Record<string,string>; wa?: string; showEnquiryLink?: boolean }) {
   const heading = settings?.pricing_heading || "Custom Pricing Based on Your Requirements";
   const message = settings?.pricing_message || "Every dental clinic has different needs. Our website development pricing is tailored to your specific requirements, features and project scope. Contact us to discuss your ideas and receive a personalized quotation.";
   const ctaLabel = settings?.pricing_cta_label || "Request a Custom Quote";
@@ -22,7 +22,7 @@ export default function CustomPricing({ settings, wa, showEnquiryLink = true }: 
         <p className="text-slate-200 leading-relaxed mt-4 text-[15px] md:text-base">{message}</p>
         {note && <p className="text-slate-300/80 text-sm leading-relaxed mt-4 border-l-2 border-sky-400/60 pl-4">{note}</p>}
         <div className="flex flex-col sm:flex-row gap-3 mt-8">
-          <a href={waLink(wa, QUOTE_MSG)} target="_blank" rel="noreferrer" className="inline-flex justify-center items-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-extrabold px-7 py-4 rounded-2xl shadow-2xl shadow-green-900/30 transition"><MessageCircle size={19}/> {ctaLabel}</a>
+          {wa && <a href={waLink(wa, QUOTE_MSG)} target="_blank" rel="noreferrer" className="inline-flex justify-center items-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-extrabold px-7 py-4 rounded-2xl shadow-2xl shadow-green-900/30 transition"><MessageCircle size={19}/> {ctaLabel}</a>}
           {showEnquiryLink && <a href="/#enquire" className="inline-flex justify-center items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold px-7 py-4 rounded-2xl transition">Share Your Requirements <ArrowRight size={17}/></a>}
         </div>
         <p className="text-xs text-slate-400 mt-4">No fixed prices, no predefined packages — every quotation is prepared for your clinic's exact scope.</p>

@@ -4,6 +4,7 @@ import { portfolioDemos, services, testimonials } from "@/db/schema";
 import { eq, asc } from "drizzle-orm";
 import { getSettingsMap, ensureSeed } from "@/lib/seed";
 export const dynamic = "force-dynamic";
+const noCacheHeaders = { "Cache-Control": "no-store, max-age=0" };
 export async function GET() {
   try {
     await ensureSeed();
@@ -13,6 +14,8 @@ export async function GET() {
       db.select().from(services).where(eq(services.isActive, true)).orderBy(asc(services.displayOrder)),
       db.select().from(testimonials).where(eq(testimonials.isActive, true)),
     ]);
-    return NextResponse.json({ settings, demos, services: svcs, testimonials: tsts });
-  } catch (e) { return NextResponse.json({ error: String(e) }, { status: 500 }); }
+    return NextResponse.json({ settings, demos, services: svcs, testimonials: tsts }, { headers: noCacheHeaders });
+  } catch (e) {
+    return NextResponse.json({ error: String(e) }, { status: 500, headers: noCacheHeaders });
+  }
 }

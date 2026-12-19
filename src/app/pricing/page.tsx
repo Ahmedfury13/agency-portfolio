@@ -6,7 +6,7 @@ import CustomPricing from "@/components/CustomPricing";
 import EnquiryForm from "@/components/EnquiryForm";
 
 export default function Pricing(){
-  const {data}=usePublic(); const s=data?.settings||{}; const wa=s.whatsapp_number||"917708092666";
+  const {data}=usePublic(); const s=data?.settings||{}; const wa=s.whatsapp_number;
   return <div>
     <section className="bg-[#071633] text-white"><div className="max-w-7xl mx-auto px-4 py-16"><span className="text-[11px] font-black tracking-[0.2em] uppercase text-sky-300 bg-white/10 px-3 py-1.5 rounded-full">Pricing &amp; Project Cost</span><h1 className="text-4xl md:text-5xl font-black tracking-tight mt-5">Custom Pricing Based on Your Requirements</h1><p className="text-slate-300 mt-3 max-w-2xl leading-relaxed">We do not follow fixed website development pricing. Every quotation is prepared for your clinic — based on your requirements, features, design complexity and project scope.</p></div></section>
     <section className="max-w-7xl mx-auto px-4 py-14">

@@ -16,7 +16,7 @@ const FAQS = [["How long does it take to build my clinic website?","Most website
 
 export default function Home() {
   const { data, loading } = usePublic();
-  const s = data?.settings || {}; const wa = s.whatsapp_number || "917708092666";
+  const s = data?.settings || {}; const wa = s.whatsapp_number;
   const [faq, setFaq] = useState(0);
   return <div>
     {/* HERO */}
@@ -30,7 +30,7 @@ export default function Home() {
           <p className="text-slate-300 text-base lg:text-lg leading-relaxed mt-5 max-w-xl">{s.hero_description}</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link href="/portfolio" className="inline-flex justify-center items-center gap-2 bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl shadow-sky-500/30 transition">Explore Our Work <ArrowRight size={18}/></Link>
-            <a href={waLink(wa,"Hello Dental Web Studio, I would like a free consultation for my dental clinic website.")} target="_blank" rel="noreferrer" className="inline-flex justify-center items-center gap-2 bg-white text-[#0b1e3d] font-extrabold px-7 py-4 rounded-2xl hover:bg-slate-100 transition"><MessageCircle size={18} className="text-green-600"/> Get a Free Consultation</a>
+            {wa && <a href={waLink(wa,"Hello Dental Web Studio, I would like a free consultation for my dental clinic website.")} target="_blank" rel="noreferrer" className="inline-flex justify-center items-center gap-2 bg-white text-[#0b1e3d] font-extrabold px-7 py-4 rounded-2xl hover:bg-slate-100 transition"><MessageCircle size={18} className="text-green-600"/> Get a Free Consultation</a>}
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-sm text-slate-300">{["Mobile-first design","WhatsApp booking built-in","Delivered in 7–14 days"].map(x=><span key={x} className="flex items-center gap-1.5"><Check size={16} className="text-green-400"/>{x}</span>)}</div>
         </motion.div>
@@ -93,6 +93,6 @@ export default function Home() {
     </div></section>
 
     {/* FINAL CTA */}
-    <section className="max-w-7xl mx-auto px-4 py-16"><div className="relative overflow-hidden bg-gradient-to-br from-[#0b1e3d] to-sky-800 rounded-[32px] px-6 py-14 md:p-14 text-center text-white"><div className="absolute -top-20 right-0 w-72 h-72 bg-sky-400/25 rounded-full blur-3xl"/><h2 className="relative text-3xl md:text-4xl font-black tracking-tight">Ready to welcome more patients?</h2><p className="relative text-slate-200 mt-3 max-w-xl mx-auto">Message us on WhatsApp for a free consultation. We'll understand your clinic and suggest the right scope — honestly.</p><a href={waLink(wa,"Hello, I am interested in getting a website for my dental clinic. Please share your website development packages and details.")} target="_blank" rel="noreferrer" className="relative inline-flex mt-8 bg-[#22c55e] hover:bg-[#16a34a] font-extrabold px-8 py-4 rounded-2xl shadow-2xl shadow-green-900/30 transition items-center gap-2"><MessageCircle size={19}/> Start on WhatsApp — It's Free</a></div></section>
+    <section className="max-w-7xl mx-auto px-4 py-16"><div className="relative overflow-hidden bg-gradient-to-br from-[#0b1e3d] to-sky-800 rounded-[32px] px-6 py-14 md:p-14 text-center text-white"><div className="absolute -top-20 right-0 w-72 h-72 bg-sky-400/25 rounded-full blur-3xl"/><h2 className="relative text-3xl md:text-4xl font-black tracking-tight">Ready to welcome more patients?</h2><p className="relative text-slate-200 mt-3 max-w-xl mx-auto">Message us on WhatsApp for a free consultation. We'll understand your clinic and suggest the right scope — honestly.</p>{wa && <a href={waLink(wa,"Hello, I am interested in getting a website for my dental clinic. Please share your website development packages and details.")} target="_blank" rel="noreferrer" className="relative inline-flex mt-8 bg-[#22c55e] hover:bg-[#16a34a] font-extrabold px-8 py-4 rounded-2xl shadow-2xl shadow-green-900/30 transition items-center gap-2"><MessageCircle size={19}/> Start on WhatsApp — It's Free</a>}</div></section>
   </div>;
 }

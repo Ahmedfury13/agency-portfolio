@@ -1,5 +1,6 @@
-export function waLink(number: string, text?: string) {
-  const n = (number || "917708092666").replace(/\D/g, "");
+export function waLink(number: string | undefined, text?: string) {
+  if (!number) return undefined;
+  const n = number.replace(/\D/g, "");
   return text ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : `https://wa.me/${n}`;
 }
 export function enquiryMessage(f: { doctorName: string; clinicName: string; phone: string; email?: string; location?: string; requirement: string; additionalMessage?: string }) {
