@@ -10,7 +10,7 @@ const NAV = [{href:"/",label:"Home"},{href:"/about",label:"About"},{href:"/servi
 
 export function Logo({ settings, dark=false }: { settings?: Record<string,string>; dark?: boolean }) {
   return <Link href="/" className="flex items-center gap-2.5 shrink-0">
-    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 grid place-items-center text-white font-black text-lg shadow-lg shadow-sky-500/30">✦</div>
+    <img src="/profile-photo.png" alt="Profile photo" className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-sky-500/30"/>
     <div className="leading-none"><div className={`font-extrabold tracking-tight ${dark?"text-white":"text-[#0b1e3d]"}`}>{settings?.agency_name || "Dental Web Studio"}</div><div className="text-[10px] tracking-[0.18em] uppercase text-sky-600 font-bold mt-1">Dental Websites Only</div></div>
   </Link>;
 }
