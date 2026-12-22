@@ -5,6 +5,7 @@ import { profiles, sessions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { verifyPassword, tokenHash } from "@/lib/auth";
 import { ensureSeed } from "@/lib/seed";
+import { logDatabaseError } from "@/db/errors";
 export async function POST(req: Request) {
   try {
     await ensureSeed();
@@ -19,5 +20,8 @@ export async function POST(req: Request) {
     const c = await cookies();
     c.set("dws_session", token, { httpOnly: true, sameSite: "lax", path: "/", expires: expiresAt, secure: process.env.NODE_ENV === "production" });
     return NextResponse.json({ ok: true, user: { id: u.id, email: u.email, role: u.role } });
-  } catch (e) { return NextResponse.json({ error: String(e) }, { status: 500 }); }
+  } catch (e) {
+    logDatabaseError("Admin login failed", e);
+    return NextResponse.json({ error: "Unable to complete sign-in. Please try again." }, { status: 500 });
+  }
 }

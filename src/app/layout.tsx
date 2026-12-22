@@ -10,3 +10,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body className="antialiased"><Shell>{children}</Shell></body></html>;
 }
+import { Analytics } from "@vercel/analytics/next";
+<body>
+  {children}
+  <Analytics />
+</body>

@@ -3,14 +3,12 @@ import { db } from "@/db";
 import { portfolioDemos, services, testimonials, websiteSettings, enquiries } from "@/db/schema";
 import { asc, desc, eq } from "drizzle-orm";
 import { getAdmin } from "@/lib/auth";
-import { ensureSeed } from "@/lib/seed";
 export const dynamic = "force-dynamic";
 
 const tables: Record<string, any> = { portfolio: portfolioDemos, services, testimonials };
 
 export async function GET(_req: Request, ctx: { params: Promise<{ resource: string }> }) {
   if (!await getAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  await ensureSeed();
   const { resource } = await ctx.params;
   if (resource === "stats") {
     const [d, e, s, t] = await Promise.all([db.select().from(portfolioDemos), db.select().from(enquiries), db.select().from(services), db.select().from(testimonials)]);
@@ -28,7 +26,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ resource: stri
 
 export async function POST(req: Request, ctx: { params: Promise<{ resource: string }> }) {
   if (!await getAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  await ensureSeed();
   const { resource } = await ctx.params;
   const b = await req.json();
   if (resource === "settings") {
