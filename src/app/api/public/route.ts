@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { portfolioDemos, services, testimonials } from "@/db/schema";
 import { eq, asc } from "drizzle-orm";
-import { getSettingsMap, ensureSeed } from "@/lib/seed";
+import { getSettingsMap } from "@/lib/seed";
+import { logDatabaseError } from "@/db/errors";
 export const dynamic = "force-dynamic";
 const noCacheHeaders = { "Cache-Control": "no-store, max-age=0" };
 export async function GET() {
   try {
-    await ensureSeed();
     const settings = await getSettingsMap();
     const [demos, svcs, tsts] = await Promise.all([
       db.select().from(portfolioDemos).where(eq(portfolioDemos.isActive, true)).orderBy(asc(portfolioDemos.displayOrder)),
@@ -16,6 +16,7 @@ export async function GET() {
     ]);
     return NextResponse.json({ settings, demos, services: svcs, testimonials: tsts }, { headers: noCacheHeaders });
   } catch (e) {
-    return NextResponse.json({ error: String(e) }, { status: 500, headers: noCacheHeaders });
+    logDatabaseError("Public data request failed", e);
+    return NextResponse.json({ error: "Could not load website data." }, { status: 500, headers: noCacheHeaders });
   }
 }

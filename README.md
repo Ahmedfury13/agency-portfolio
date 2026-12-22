@@ -20,7 +20,7 @@ Default number **917708092666** (configurable in Admin → Website Settings). En
 1. `cp .env.example .env` and set `DATABASE_URL` (Supabase: Dashboard → Settings → Database → connection URI; or local Postgres).
 2. `npm install`
 3. `npx drizzle-kit push` (or run `supabase/migrations/001_init.sql` in the Supabase SQL Editor).
-4. `npm run dev` — seed data (3 demos, 8 services, testimonials, editable settings) is created automatically on first run.
+4. `npm run dev` — the initial database content and admin account are bootstrapped on the first admin sign-in.
 
 ## Admin account
 Created automatically from env on first run: `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults `admin@dentalwebstudio.in` / `Admin@12345` — **change in production**). Passwords are scrypt-hashed; sessions are httpOnly cookies; every admin API re-checks `profiles.role = 'admin'` server-side. There is no hardcoded frontend password and no public access to enquiries or admin notes.
@@ -29,7 +29,7 @@ Created automatically from env on first run: `ADMIN_EMAIL` / `ADMIN_PASSWORD` (d
 1. Create project → SQL Editor → run `supabase/migrations/001_init.sql` (tables, indexes, RLS, storage bucket notes).
 2. Storage → create public buckets `portfolio-images` and `testimonial-images`. Public access lets the website display uploaded images; only authenticated admins can upload through the app.
 3. In Project Settings → API, copy the Project URL to `SUPABASE_URL` and the `service_role` key to `SUPABASE_SERVICE_ROLE_KEY`. These are server-only variables; never prefix the service role key with `NEXT_PUBLIC_` or expose it in browser code.
-4. Put the pooled connection string in `DATABASE_URL`. Set all three variables in local `.env.local` and in Vercel → Project Settings → Environment Variables, then redeploy.
+4. Put the Supabase **Transaction pooler** connection string (port `6543`) in `DATABASE_URL`. The app uses a small per-instance PostgreSQL pool and unnamed queries for transaction-pooler compatibility. Set the database and storage variables in local `.env.local` and in Vercel → Project Settings → Environment Variables, then redeploy.
 
 ## Deploy to Vercel
 1. Push to GitHub (`git init && git add . && git commit -m "Dental Web Studio" && git remote add origin <repo> && git push -u origin main`) — `.gitignore` already excludes `.env`.
